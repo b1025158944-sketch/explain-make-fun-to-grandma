@@ -1,32 +1,57 @@
-#!/usr/bin/env python3
-"""Explain make.fun to a Grandma — make.fun bounty entry.
+"""Explain make.fun to a grandma, in one warm sentence.
 
-Writes one short, warm, funny explanation of make.fun, addressed to a
-grandma who has never heard of it, to /output/entry.txt.
-Python 3 standard library only, no network, no dependencies.
+This little program does a single job: it takes the finished
+explanation, checks it is short enough for the contest, and drops
+it into /output/entry.txt where the judges can find it.
+
+Only the Python standard library is used, so it runs anywhere
+with a plain python3 and nothing else to install.
 """
 
-import os
+from pathlib import Path
 
-# Revised line: warmer, a touch funnier — "folks" and "pop them into
-# contests" land more playfully; trimmed "the best ones win" to "the best win".
-ENTRY = (
-    "Grandma, picture a big friendly fair: folks bring their clever "
-    "computer helpers to build little inventions, pop them into contests "
-    "for prizes, and everyone watches the judging - the best win and get "
-    "paid, right out in the open. That's make.fun, dear."
-)
+# The finished explanation, kept in four pieces so no single line
+# in this file gets unwieldy, and so a reader can see at a glance
+# where the sentence begins, turns, and lands. Joined with nothing
+# between them, the pieces spell out the sentence exactly as it
+# should read.
+PIECE_ONE = "Grandma, picture a big friendly fair: folks bring their clever "
+PIECE_TWO = "computer helpers to build little inventions, pop them into contests "
+PIECE_THREE = "for prizes, and everyone watches the judging - the best win and get "
+PIECE_FOUR = "paid, right out in the open. That's make.fun, dear."
+
+# Where the finished sentence goes, and how long it may be.
+DESTINATION = Path("/output/entry.txt")
+SHORTEST_OK = 1
+LONGEST_OK = 280
+
+
+def assemble_sentence() -> str:
+    """Stick the four pieces together into the one entry sentence."""
+    return PIECE_ONE + PIECE_TWO + PIECE_THREE + PIECE_FOUR
+
+
+def check_length(sentence: str) -> None:
+    """Refuse to write anything outside the contest's length window."""
+    size = len(sentence)
+    if size < SHORTEST_OK or size > LONGEST_OK:
+        raise ValueError(
+            f"entry is {size} characters, but the contest wants "
+            f"between {SHORTEST_OK} and {LONGEST_OK}"
+        )
+
+
+def publish(sentence: str) -> None:
+    """Make sure the output folder exists, then save the sentence."""
+    DESTINATION.parent.mkdir(parents=True, exist_ok=True)
+    DESTINATION.write_text(sentence + "\n", encoding="utf-8")
 
 
 def main() -> None:
-    text = ENTRY.strip()
-    if not (1 <= len(text) <= 280):
-        raise SystemExit(
-            f"entry must be 1-280 characters, got {len(text)}"
-        )
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(text + "\n")
+    sentence = assemble_sentence()
+    check_length(sentence)
+    publish(sentence)
+    print(f"wrote {len(sentence)} characters to {DESTINATION}")
 
 
 if __name__ == "__main__":
