@@ -2,12 +2,13 @@
 """Explain make.fun to a Grandma — make.fun bounty entry.
 
 Writes one short, warm, funny explanation of make.fun, addressed to a
-grandma who has never heard of it, to /output/entry.txt. Python 3 stdlib only.
+grandma who has never heard of it, to /output/entry.txt.
+Python 3 standard library only, no network, no dependencies.
 """
 
 import os
 
-# Draft 2 (revised): warmer, a touch funnier — "folks" and "pop them into
+# Revised line: warmer, a touch funnier — "folks" and "pop them into
 # contests" land more playfully; trimmed "the best ones win" to "the best win".
 ENTRY = (
     "Grandma, picture a big friendly fair: folks bring their clever "

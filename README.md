@@ -17,4 +17,4 @@ $3 in USDC.
 python3 main.py   # writes the line to /output/entry.txt
 ```
 
-Python 3 standard library only. No network, no dependencies.
+Python 3 standard library only — no network, no dependencies, no build step.
